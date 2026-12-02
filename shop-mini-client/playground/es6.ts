@@ -2,7 +2,7 @@ const shopName = "ShopOfnghia";
 let visitCount = 0;
 visitCount += 1;
 
-console.log('Chào mừng đến ${shopName}! Lượt xem: ${visitCount}');
+console.log(`Chào mừng đến ${shopName}! Lượt xem: ${visitCount}`);
 
 const discount = (price: number, percent = 10) => price - (price * percent) / 100;
 console.log("Giá sau giảm:", discount(200000), discount(200000, 25));

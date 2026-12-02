@@ -28,3 +28,20 @@ export function filterProducts(products: Product[], filter: ProductFilter = {}):
     if (sort === "desc") return [...result].sort((a, b) => b.price - a.price);
     return result;
 }
+
+/**
+ * Lọc danh sách sản phẩm có giá nằm trong khoảng [min, max].
+ */
+export function searchByPriceRange(products: Product[], min: number, max: number): Product[] {
+    return products.filter((p) => p.price >= min && p.price <= max);
+}
+
+/**
+ * Đếm số lượng sản phẩm theo từng danh mục.
+ */
+export function groupByCategory(products: Product[]): Record<string, number> {
+    return products.reduce<Record<string, number>>((acc, p) => {
+        acc[p.category] = (acc[p.category] ?? 0) + 1;
+        return acc;
+    }, {});
+}
