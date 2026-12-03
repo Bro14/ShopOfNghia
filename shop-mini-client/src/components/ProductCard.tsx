@@ -1,25 +1,41 @@
+import { useRef } from "react";
+import { Link } from "react-router";
 import type { Product } from "../data/products";
 import { formatPrice } from "../utils/format";
+import { useCart } from "../hooks/useCart";
+import { flyToCart } from "../utils/flyToCart";
 
 type Props = {
   product: Product;
-  onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product, onAdd }: Props) {
+export default function ProductCard({ product }: Props) {
+  const { add } = useCart();
+  const imgRef = useRef<HTMLImageElement>(null);
   const outOfStock = product.stock === 0;
+  const lowStock = product.stock >= 1 && product.stock <= 5;
+
+  const handleAdd = () => {
+    flyToCart(imgRef.current, () => add(product));
+  };
+
   return (
-    <div className="product-card">
-      <img src={product.image} alt={product.name} />
+    <article className="product-card">
+      <Link to={`/products/${product.id}`} className="product-thumb">
+        <img ref={imgRef} src={product.image} alt={product.name} loading="lazy" />
+        {outOfStock && <span className="product-badge badge-out">Hết hàng</span>}
+        {lowStock && <span className="product-badge badge-low">Còn {product.stock}</span>}
+      </Link>
       <div className="product-body">
         <span className="product-category">{product.category}</span>
-        <h3>{product.name}</h3>
+        <Link to={`/products/${product.id}`} className="product-title">
+          {product.name}
+        </Link>
         <p className="product-price">{formatPrice(product.price)}</p>
-        {outOfStock && <span className="badge-out">Hết hàng</span>}
-        <button className="btn" disabled={outOfStock} onClick={() => onAdd(product)}>
-          Thêm vào giỏ
+        <button className="btn" disabled={outOfStock} onClick={handleAdd}>
+          {outOfStock ? "Tạm hết hàng" : "Thêm vào giỏ"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }
