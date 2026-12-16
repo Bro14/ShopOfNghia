@@ -68,10 +68,11 @@ export default function ParallaxBg() {
         style={{ backgroundImage: "url('/images/bg-25d-l1.jpg')" }}
       />
 
-      {/* Lớp 2: Ánh sáng & khung kiến trúc cửa hàng */}
+      {/* Lớp 2: Ánh sáng đa sắc nhẹ nhàng */}
       <div ref={l2Ref} className="parallax-layer parallax-l2">
         <div className="fashion-glow glow-left" />
         <div className="fashion-glow glow-right" />
+        <div className="fashion-glow glow-center" />
         <div className="fashion-frame" />
       </div>
 

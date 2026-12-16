@@ -2,10 +2,12 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 import { getErrorMessage } from "../services/api";
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const from: string = (location.state as { from?: string } | null)?.from || "/";
@@ -20,7 +22,8 @@ export default function LoginPage() {
     setSubmitting(true);
     setError("");
     try {
-      await login(email, password);
+      const u = await login(email, password);
+      showToast(`Chào mừng ${u.fullName} quay trở lại!`);
       navigate(from, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
@@ -32,7 +35,8 @@ export default function LoginPage() {
   return (
     <div className="container auth-page">
       <form className="form" onSubmit={handleSubmit}>
-        <h2>Đăng nhập</h2>
+        <span className="product-category">Tài khoản</span>
+        <h2>Đăng nhập ShopOfNghia</h2>
         <label>
           Email
           <input
@@ -58,7 +62,7 @@ export default function LoginPage() {
           {submitting ? "Đang đăng nhập..." : "Đăng nhập"}
         </button>
         <p className="auth-switch">
-          Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
+          Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link>
         </p>
       </form>
     </div>

@@ -2,10 +2,12 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 import { getErrorMessage } from "../services/api";
 
 export default function RegisterPage() {
   const { register } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState("");
@@ -25,7 +27,8 @@ export default function RegisterPage() {
     setSubmitting(true);
     setError("");
     try {
-      await register(fullName, email, password);
+      const u = await register(fullName, email, password);
+      showToast(`Đăng ký thành công! Chào ${u.fullName}`);
       navigate("/", { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
@@ -37,6 +40,7 @@ export default function RegisterPage() {
   return (
     <div className="container auth-page">
       <form className="form" onSubmit={handleSubmit}>
+        <span className="product-category">Thành viên mới</span>
         <h2>Đăng ký tài khoản</h2>
         <label>
           Họ tên
@@ -82,7 +86,7 @@ export default function RegisterPage() {
         </label>
         {error && <p className="form-error">{error}</p>}
         <button className="btn" type="submit" disabled={submitting}>
-          {submitting ? "Đang đăng ký..." : "Đăng ký"}
+          {submitting ? "Đang đăng ký..." : "Tạo tài khoản"}
         </button>
         <p className="auth-switch">
           Đã có tài khoản? <Link to="/login">Đăng nhập</Link>

@@ -15,7 +15,7 @@ export default function SearchBar(props: Props) {
   const hasActiveFilter = Boolean(props.keyword || props.categoryId || props.sort !== "newest");
 
   return (
-    <div className="container search-section">
+    <div className="search-section">
       <div className="search-bar">
         <div className="search-input-wrap">
           <svg
@@ -51,6 +51,19 @@ export default function SearchBar(props: Props) {
             </button>
           )}
         </div>
+
+        <select
+          aria-label="Lọc theo danh mục"
+          value={props.categoryId}
+          onChange={(e) => props.onCategoryChange(e.target.value)}
+        >
+          <option value="">Tất cả danh mục</option>
+          {props.categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
 
         <select
           aria-label="Sắp xếp theo giá"
