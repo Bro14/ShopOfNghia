@@ -1,9 +1,20 @@
 import axios from "axios";
 
+export const TOKEN_KEY = "shopmini-token";
+
 // Một instance axios dùng chung: địa chỉ API đọc từ file .env
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  timeout: 10000,
+  timeout: 20000,
+});
+
+// Tự động đính kèm JWT token vào mọi request nếu đã đăng nhập
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 // Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
