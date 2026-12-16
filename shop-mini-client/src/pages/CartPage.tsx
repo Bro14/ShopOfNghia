@@ -3,7 +3,7 @@ import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
 export default function CartPage() {
-  const { items, count, total, changeQuantity, remove } = useCart();
+  const { items, count, total, changeQuantity, remove, clear } = useCart();
 
   if (items.length === 0) {
     return (
@@ -23,14 +23,22 @@ export default function CartPage() {
     <div className="container">
       <div className="section-head">
         <h2 className="section-title">Giỏ hàng của bạn</h2>
-        <span className="section-count">{count} sản phẩm</span>
+        <div className="cart-head-actions">
+          <span className="section-count">{count} sản phẩm</span>
+          <button type="button" className="link-btn" onClick={clear}>
+            Xóa tất cả
+          </button>
+        </div>
       </div>
 
       <div className="cart-layout">
         <div className="cart-card">
           {items.map(({ product, quantity }) => (
             <div key={product.id} className="cart-row">
-              <img src={product.image} alt={product.name} />
+              <img
+                src={product.image || "https://placehold.co/400x300?text=ShopOfNghia"}
+                alt={product.name}
+              />
               <div className="cart-item-meta">
                 <Link to={`/products/${product.id}`}>
                   <h3>{product.name}</h3>
@@ -75,9 +83,9 @@ export default function CartPage() {
             <span>Tổng cộng</span>
             <strong>{formatPrice(total)}</strong>
           </div>
-          <button className="btn" disabled>
-            Đặt hàng (buổi 7)
-          </button>
+          <Link to="/checkout" className="btn">
+            Đặt hàng
+          </Link>
           <Link to="/" className="btn btn-secondary">
             Tiếp tục mua sắm
           </Link>

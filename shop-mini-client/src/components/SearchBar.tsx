@@ -1,18 +1,19 @@
-import type { SortOrder } from "../utils/product";
+import type { Category, ProductSort } from "../types/api";
 
 type Props = {
   keyword: string;
-  category: string;
-  sort: SortOrder | "";
-  inStockOnly: boolean;
-  categories: string[];
+  categoryId: string;
+  sort: ProductSort;
+  categories: Category[];
   onKeywordChange: (value: string) => void;
   onCategoryChange: (value: string) => void;
-  onSortChange: (value: SortOrder | "") => void;
-  onInStockOnlyChange: (value: boolean) => void;
+  onSortChange: (value: ProductSort) => void;
+  onReset: () => void;
 };
 
 export default function SearchBar(props: Props) {
+  const hasActiveFilter = Boolean(props.keyword || props.categoryId || props.sort !== "newest");
+
   return (
     <div className="container search-section">
       <div className="search-bar">
@@ -39,37 +40,56 @@ export default function SearchBar(props: Props) {
             value={props.keyword}
             onChange={(e) => props.onKeywordChange(e.target.value)}
           />
+          {props.keyword && (
+            <button
+              type="button"
+              className="clear-input-btn"
+              aria-label="Xóa từ khóa tìm kiếm"
+              onClick={() => props.onKeywordChange("")}
+            >
+              ✕
+            </button>
+          )}
         </div>
-        <select
-          aria-label="Lọc theo danh mục"
-          value={props.category}
-          onChange={(e) => props.onCategoryChange(e.target.value)}
-        >
-          <option value="">Tất cả danh mục</option>
-          {props.categories.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+
         <select
           aria-label="Sắp xếp theo giá"
           value={props.sort}
-          onChange={(e) => props.onSortChange(e.target.value as SortOrder | "")}
+          onChange={(e) => props.onSortChange(e.target.value as ProductSort)}
         >
-          <option value="">Sắp xếp mặc định</option>
-          <option value="asc">Giá tăng dần</option>
-          <option value="desc">Giá giảm dần</option>
+          <option value="newest">Mới nhất</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
         </select>
-        <button
-          type="button"
-          className={props.inStockOnly ? "filter-toggle active" : "filter-toggle"}
-          aria-pressed={props.inStockOnly}
-          onClick={() => props.onInStockOnlyChange(!props.inStockOnly)}
-        >
-          Chỉ hiện còn hàng
-        </button>
+
+        {hasActiveFilter && (
+          <button type="button" className="reset-filter-btn" onClick={props.onReset}>
+            Xóa bộ lọc
+          </button>
+        )}
       </div>
+
+      {props.categories.length > 0 && (
+        <div className="category-chips" role="tablist" aria-label="Danh mục sản phẩm">
+          <button
+            type="button"
+            className={props.categoryId === "" ? "chip active" : "chip"}
+            onClick={() => props.onCategoryChange("")}
+          >
+            Tất cả
+          </button>
+          {props.categories.map((c) => (
+            <button
+              type="button"
+              key={c.id}
+              className={props.categoryId === String(c.id) ? "chip active" : "chip"}
+              onClick={() => props.onCategoryChange(String(c.id))}
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
