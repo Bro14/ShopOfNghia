@@ -1,4 +1,5 @@
 import type { Category, ProductSort } from "../types/api";
+import CustomSelect from "./CustomSelect";
 
 type Props = {
   keyword: string;
@@ -11,8 +12,19 @@ type Props = {
   onReset: () => void;
 };
 
+const SORT_OPTIONS = [
+  { value: "newest", label: "Mới nhất" },
+  { value: "price_asc", label: "Giá tăng dần" },
+  { value: "price_desc", label: "Giá giảm dần" },
+];
+
 export default function SearchBar(props: Props) {
   const hasActiveFilter = Boolean(props.keyword || props.categoryId || props.sort !== "newest");
+
+  const categoryOptions = [
+    { value: "", label: "Tất cả danh mục" },
+    ...props.categories.map((c) => ({ value: String(c.id), label: c.name })),
+  ];
 
   return (
     <div className="search-section">
@@ -52,28 +64,19 @@ export default function SearchBar(props: Props) {
           )}
         </div>
 
-        <select
-          aria-label="Lọc theo danh mục"
+        <CustomSelect
+          ariaLabel="Lọc theo danh mục"
           value={props.categoryId}
-          onChange={(e) => props.onCategoryChange(e.target.value)}
-        >
-          <option value="">Tất cả danh mục</option>
-          {props.categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+          options={categoryOptions}
+          onChange={props.onCategoryChange}
+        />
 
-        <select
-          aria-label="Sắp xếp theo giá"
+        <CustomSelect
+          ariaLabel="Sắp xếp theo giá"
           value={props.sort}
-          onChange={(e) => props.onSortChange(e.target.value as ProductSort)}
-        >
-          <option value="newest">Mới nhất</option>
-          <option value="price_asc">Giá tăng dần</option>
-          <option value="price_desc">Giá giảm dần</option>
-        </select>
+          options={SORT_OPTIONS}
+          onChange={(val) => props.onSortChange(val as ProductSort)}
+        />
 
         {hasActiveFilter && (
           <button type="button" className="reset-filter-btn" onClick={props.onReset}>

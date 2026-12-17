@@ -9,6 +9,7 @@ export type ProductInput = {
   categoryId: number;
   image: string;
   description: string;
+  isFeatured: boolean;
 };
 
 export async function getProducts(query: ProductQuery = {}): Promise<ProductPage> {
@@ -38,4 +39,19 @@ export async function updateProduct(id: number, input: ProductInput): Promise<Pr
 
 export async function deleteProduct(id: number): Promise<void> {
   await api.delete(`/products/${id}`);
+}
+
+export async function uploadProductImage(file: File): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
+    reader.readAsDataURL(file);
+  });
+
+  const res = await api.post<{ url: string }>("/upload", {
+    filename: file.name,
+    dataUrl,
+  });
+  return res.data.url;
 }

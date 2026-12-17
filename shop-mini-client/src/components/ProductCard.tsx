@@ -64,6 +64,13 @@ export default function ProductCard({ product, onQuickView }: Props) {
         <Link to={`/products/${product.id}`} className="product-title">
           {product.name}
         </Link>
+        {Boolean(product.reviewCount) && (
+          <div className="card-rating">
+            <span className="star-inline">★</span>
+            <strong>{product.avgRating?.toFixed(1)}</strong>
+            <span>({product.reviewCount})</span>
+          </div>
+        )}
         <p className="product-price">{formatPrice(product.price)}</p>
         <button
           type="button"

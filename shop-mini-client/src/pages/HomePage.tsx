@@ -12,6 +12,7 @@ import { formatPrice } from "../utils/format";
 
 export default function HomePage() {
   const [data, setData] = useState<ProductPage | null>(null);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loadedKey, setLoadedKey] = useState("");
   const [error, setError] = useState("");
@@ -27,6 +28,9 @@ export default function HomePage() {
 
   useEffect(() => {
     getCategories().then(setCategories).catch(() => setCategories([]));
+    getProducts({ featured: true, limit: 6 })
+      .then((res) => setFeaturedProducts(res.items))
+      .catch(() => setFeaturedProducts([]));
   }, []);
 
   useEffect(() => {
@@ -75,7 +79,6 @@ export default function HomePage() {
   };
 
   const heroProducts = data?.items.slice(0, 3) ?? [];
-  const featuredProducts = data?.items.slice(0, 2) ?? [];
   const isDefaultView = !keyword && !categoryId && sort === "newest" && page === 1;
 
   return (

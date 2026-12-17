@@ -52,32 +52,40 @@ export default function MyOrdersPage() {
         </div>
       ) : (
         <div className="cart-card">
-          <table className="order-table">
-            <thead>
-              <tr>
-                <th>Mã đơn</th>
-                <th>Ngày đặt</th>
-                <th>Tổng tiền</th>
-                <th>Trạng thái</th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map((o) => (
-                <tr key={o.id}>
-                  <td>
-                    <Link to={`/orders/${o.id}`} className="order-link">
-                      #{o.id}
-                    </Link>
-                  </td>
-                  <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
-                  <td>{formatPrice(o.total)}</td>
-                  <td>
-                    <span className="status-pill">{o.status}</span>
-                  </td>
+          <div className="table-scroll">
+            <table className="order-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Ngày đặt</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr key={o.id}>
+                    <td>
+                      <Link to={`/orders/${o.id}`} className="order-link">
+                        #{o.id}
+                      </Link>
+                    </td>
+                    <td>{new Date(o.createdAt).toLocaleString("vi-VN")}</td>
+                    <td className="admin-price-cell">{formatPrice(o.total)}</td>
+                    <td>
+                      <span className="status-pill">{o.status}</span>
+                    </td>
+                    <td>
+                      <Link to={`/orders/${o.id}`} className="btn btn-secondary btn-sm">
+                        Xem chi tiết
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

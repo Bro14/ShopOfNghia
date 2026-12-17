@@ -38,10 +38,10 @@ export default function LoginPage() {
         <span className="product-category">Tài khoản</span>
         <h2>Đăng nhập ShopOfNghia</h2>
         <label>
-          Email
+          Email hoặc tài khoản
           <input
-            type="email"
-            placeholder="you@example.com"
+            type="text"
+            placeholder="admin hoặc you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
